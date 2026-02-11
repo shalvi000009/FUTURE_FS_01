@@ -13,19 +13,7 @@ const Hero = () => {
   }
 
   const downloadResume = () => {
-    // Placeholder for resume download
     alert('Resume download will be available soon!')
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
   }
 
   const itemVariants = {
@@ -48,9 +36,8 @@ const Hero = () => {
       </div>
 
       <div className="hero-wrapper">
-        <motion.div
-          className="hero-content"
-        >
+        <motion.div className="hero-content">
+
           <div className="hero-greeting">
             <motion.span
               initial={{ opacity: 0, y: 8 }}
@@ -102,7 +89,6 @@ const Hero = () => {
           </motion.p>
 
           <div className="hero-buttons">
-
             <motion.button
               className="btn btn-primary"
               onClick={() => scrollToSection('projects')}
@@ -111,6 +97,7 @@ const Hero = () => {
             >
               View My Work
             </motion.button>
+
             <motion.button
               className="btn btn-secondary"
               onClick={downloadResume}
@@ -122,12 +109,13 @@ const Hero = () => {
             </motion.button>
           </div>
 
+          {/* ✅ Social Links Updated */}
           <motion.div
             variants={itemVariants}
             className="hero-social"
           >
             <motion.a
-              href="https://github.com"
+              href="https://github.com/shalvi000009"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.2, y: -5 }}
@@ -135,6 +123,7 @@ const Hero = () => {
             >
               <FaGithub />
             </motion.a>
+
             <motion.a
               href="https://linkedin.com"
               target="_blank"
@@ -143,13 +132,6 @@ const Hero = () => {
               whileTap={{ scale: 0.9 }}
             >
               <FaLinkedin />
-            </motion.a>
-            <motion.a
-              href="mailto:shalvipatel1827@gmail.com"
-              whileHover={{ scale: 1.2, y: -5 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <FaEnvelope />
             </motion.a>
           </motion.div>
 
@@ -163,6 +145,7 @@ const Hero = () => {
               <HiArrowDown />
             </button>
           </motion.div>
+
         </motion.div>
 
         <motion.div
@@ -179,10 +162,10 @@ const Hero = () => {
             <img src={myImage} alt="Profile" className="hero-image" />
           </motion.div>
         </motion.div>
+
       </div>
     </section>
   )
 }
 
 export default Hero
-

@@ -45,10 +45,9 @@
   margin-bottom: 4rem;
   line-height: 1.4;
 }
-
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr); /* keep original 3-column layout */
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -64,6 +63,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 380px;   /* limit card width */
 }
 
 .project-card:hover {

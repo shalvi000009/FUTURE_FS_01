@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+import ecommerceImg from '../assets/ecommerce.png'
 import './Projects.css'
 
 const Projects = () => {
@@ -10,20 +11,14 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'Project 1',
-      description: 'Coming soon - An exciting full-stack project showcasing modern web technologies.',
+      title: 'E-Commerce Website',
+      description:
+        'A full-stack MERN e-commerce application with user authentication, product management, cart functionality, order tracking, and secure payment integration. Built with React, Node.js, Express, and MongoDB.',
       tech: ['React', 'Node.js', 'MongoDB'],
+      github: 'https://github.com/shalvi000009/FUTURE_FS_02',
+      image: ecommerceImg,
     },
-    {
-      title: 'Project 2',
-      description: 'Coming soon - An AI/ML powered application with intelligent features.',
-      tech: ['React', 'Python', 'TensorFlow'],
-    },
-    {
-      title: 'Project 3',
-      description: 'Coming soon - A creative web application with interactive UI/UX.',
-      tech: ['React', 'CSS', 'JavaScript'],
-    },
+    
   ]
 
   const containerVariants = {
@@ -77,13 +72,23 @@ const Projects = () => {
               whileTap={{ scale: 0.98 }}
             >
               <div className="project-image">
-                <div className="project-placeholder">
-                  <span>Coming Soon</span>
-                </div>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                ) : (
+                  <div className="project-placeholder">
+                    <span>Coming Soon</span>
+                  </div>
+                )}
               </div>
+
               <div className="project-content">
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-description">{project.description}</p>
+
                 <div className="project-tech">
                   {project.tech.map((tech, techIndex) => (
                     <span key={techIndex} className="tech-tag">
@@ -91,11 +96,27 @@ const Projects = () => {
                     </span>
                   ))}
                 </div>
+
                 <div className="project-links">
-                  <a href="#" className="project-link" aria-label="GitHub">
-                    <FaGithub />
-                  </a>
-                  <a href="#" className="project-link" aria-label="Live Demo">
+                  {/* GitHub Link */}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                      aria-label="GitHub"
+                    >
+                      <FaGithub />
+                    </a>
+                  )}
+
+                  {/* Live Demo (optional) */}
+                  <a
+                    href="#"
+                    className="project-link"
+                    aria-label="Live Demo"
+                  >
                     <FaExternalLinkAlt />
                   </a>
                 </div>
@@ -109,4 +130,3 @@ const Projects = () => {
 }
 
 export default Projects
-

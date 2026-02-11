@@ -119,7 +119,7 @@ const Contact = () => {
 
             <div className="contact-social">
               <motion.a
-                href="https://github.com"
+                href="https://github.com/shalvi000009"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.2, y: -5 }}
@@ -138,14 +138,7 @@ const Contact = () => {
               >
                 <FaLinkedin />
               </motion.a>
-              <motion.a
-                href="mailto:shalvipatel1827@gmail.com"
-                whileHover={{ scale: 1.2, y: -5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="Email"
-              >
-                <FaEnvelope />
-              </motion.a>
+              
             </div>
           </motion.div>
 
